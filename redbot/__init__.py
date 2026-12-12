@@ -385,9 +385,21 @@ if not _get_verbosity():
     # DEP-WARN - will need a fix before Python 3.12 support
     #
     # DeprecationWarning: the load_module() method is deprecated and slated for removal in Python 3.12; use exec_module() instead
+    #
+    # Dronefly: upstream's V3/develop drops this filter together with PR #6693 (redbot.ext_cogs +
+    # CogManager refactor), which we do not carry. 3.5.x's CogManager still calls load_module().
     _warnings.filterwarnings(
         "ignore",
         category=DeprecationWarning,
         module="importlib",
         message=r"the load_module\(\) method is deprecated and slated for removal",
+    )
+    # DEP-WARN - this should be fixed in next d.py release
+    # Ref: https://github.com/Rapptz/discord.py/pull/10438
+    _warnings.filterwarnings(
+        "ignore",
+        category=DeprecationWarning,
+        module="discord",
+        message=r"'asyncio\.iscoroutinefunction' is deprecated and slated for removal in"
+        r" Python 3\.16; use inspect\.iscoroutinefunction\(\) instead",
     )
