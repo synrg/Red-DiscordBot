@@ -14,6 +14,7 @@ from redbot import __version__
 from redbot.core import data_manager
 from redbot.core.bot import Red
 from redbot.core.utils._internal_utils import PRIVILEGED_INTENTS
+from redbot.core._fork_info import FORK_URL, ahead_summary, version_label
 from redbot.core.utils.chat_formatting import box
 
 
@@ -125,7 +126,12 @@ class DebugInfo:
             f"Python version: {pyver}\n"
             f"Pip version: {pipver}\n"
         )
-        resp_red_metadata = f"Red version: {redver}\nDiscord.py version: {dpy_version}"
+        resp_red_metadata = (
+            f"Red version: {version_label(redver)}\n"
+            f"Discord.py version: {dpy_version}\n"
+            f"Ahead of upstream: {ahead_summary()}\n"
+            f"Fork: {FORK_URL}"
+        )
         return DebugInfoSection(
             "OS variables",
             resp_os,

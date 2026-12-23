@@ -24,6 +24,7 @@ from redbot.core.i18n import (
 from .. import __version__ as red_version
 from . import commands
 from ._config import get_latest_confs
+from ._fork_info import ahead_summary, version_label
 from .utils._internal_utils import (
     PRIVILEGED_INTENTS,
     fuzzy_command_search,
@@ -125,10 +126,11 @@ def init_events(bot, cli_flags):
         table_general_info = Table(show_edge=False, show_header=False, box=box.MINIMAL)
         table_general_info.add_row("Prefixes", ", ".join(prefixes))
         table_general_info.add_row("Language", lang)
-        table_general_info.add_row("Red version", red_version)
+        table_general_info.add_row("Red version", version_label(red_version))
         table_general_info.add_row("Discord.py version", dpy_version)
         table_general_info.add_row("Storage type", data_manager.storage_type())
         table_general_info.add_row("Privileged intents", privileged_intents)
+        table_general_info.add_row("Ahead of upstream", ahead_summary())
 
         table_counts = Table(show_edge=False, show_header=False, box=box.MINIMAL)
         # String conversion is needed as Rich doesn't deal with ints

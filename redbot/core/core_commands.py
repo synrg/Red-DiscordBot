@@ -53,6 +53,7 @@ from . import (
     _downloader,
 )
 from ._diagnoser import IssueDiagnoser
+from ._fork_info import FORK_URL, fork_block_lines, version_label
 from .utils import AsyncIter, can_user_send_messages_in
 from .utils._internal_utils import fetch_latest_red_version
 from .utils.predicates import MessagePredicate
@@ -448,7 +449,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         if embed_links:
             dpy_version = "[{}]({})".format(discord.__version__, dpy_repo)
             python_version = "[{}.{}.{}]({})".format(*sys.version_info[:3], python_url)
-            red_version = "[{}]({})".format(__version__, red_pypi)
+            red_version = "[{}]({})".format(version_label(__version__), FORK_URL)
 
             about = _(
                 "This bot is an instance of [Red, an open source Discord bot]({}) "
@@ -467,6 +468,11 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
             embed.add_field(name="Python", value=python_version)
             embed.add_field(name="discord.py", value=dpy_version)
             embed.add_field(name=_("Red version"), value=red_version)
+            embed.add_field(
+                name=_("Ahead of upstream"),
+                value="\n".join(fork_block_lines()),
+                inline=False,
+            )
             if outdated in (True, None):
                 if outdated is True:
                     outdated_value = _("Yes, {version} is available.").format(
@@ -486,7 +492,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         else:
             python_version = "{}.{}.{}".format(*sys.version_info[:3])
             dpy_version = "{}".format(discord.__version__)
-            red_version = "{}".format(__version__)
+            red_version = "{}".format(version_label(__version__))
 
             about = _(
                 "This bot is an instance of Red, an open source Discord bot (1) "
@@ -537,6 +543,8 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
                 + about
                 + "\n"
                 + box(extras, lang="ini")
+                + "\n"
+                + box("\n".join(fork_block_lines()))
                 + "\n"
                 + _("Bringing joy since 02 Jan 2016 (over {} days ago!)").format(days_since)
                 + "\n\n"
